@@ -51,6 +51,7 @@ def R(t,y,f,a):
   e=t[i];l=B.bisect_right(s,t[i]+2);u=B.bisect_right(s,t[i]+9)
   if u-l<3:continue
   v=M([y[a[q]]for q in range(l,u,max(1,(u-l)//41))])+L(1.08)
+  if max(y[a[q]]for q in range(p,l))>y[i]+L(1.05):continue
   for q in range(p,l):
    if y[a[q]]>v:d.add(a[q])
  return d
