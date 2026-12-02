@@ -118,8 +118,8 @@ def C(t,v):
   if Pk-A<.3:return Q(t,y,a,gl,f)
   lb='spike_recovery'
  else:
-  q3=[E(pv[i])for i in r if pt[0]+W/2<=pt[i]<pt[0]+.75*W];q4=[E(pv[i])for i in r if pt[i]>=pt[0]+.75*W];lb='step_stable'
-  if q3 and q4 and(M(q4)-M(q3))/max(1e-12,M(q4)-E(A))>.08:lb='sustained_rise'
+  q=[M([E(pv[i])for i in r if pt[0]+W*z/3<=pt[i]<pt[0]+W*(z+1)/3+(z>1)])for z in(0,1,2)];lb='step_stable'
+  if q[0]<q[1]<q[2]and(q[2]-q[1])/max(1e-12,q[2]-E(A))>.08:lb='sustained_rise'
  if lb[1]=='u':o=K(b,t0,b[k0][0])
  else:
   h=A+.5*d;sm=[M(V[max(0,i-1):i+2])for i in range(m)];k=k0
