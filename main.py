@@ -77,7 +77,7 @@ def K(b,t0,tm):
   e=sum((q-c[0]-c[1]*p-c[2]*p*p)**2 for p,q in zip(u,Y))
   if w is None or e<w:w=e;o=T
  return o
-def Q(t,y,a,gl):
+def Q(t,y,a,gl,f):
  g=[i for i in a if i not in gl]
  if len(g)<8:return'no_change',None
  s=[y[i]for i in g[:-5]][-40:];A=M(s);h=A+max(.15,3*D(s,A));c=0
@@ -86,7 +86,7 @@ def Q(t,y,a,gl):
   else:break
  if 2<=c<=5:
   p=a.index(g[-c])
-  if p and t[a[-1]]-(t[a[p-1]]+t[g[-c]])/2<7:return'insufficient_data',None
+  if p and t[a[-1]]-(t[a[p-1]]+t[g[-c]])/2<7 and not any(f[a[p-1]+1:g[-c]]):return'insufficient_data',None
  return'no_change',None
 def C(t,v):
  n=len(t);y=[L(max(x,1e-12))for x in v];f=F(t,y);a=[i for i in range(n)if not f[i]]
@@ -109,13 +109,13 @@ def C(t,v):
    if b[j-1][1]-b[k][0]<1:continue
    i=j-k;o=m-i;si=P[j]-P[k];mi=si/i;mo=(T-si)/o
    if mi>mo and i*o/m*(mi-mo)**2>be:be=i*o/m*(mi-mo)**2;k0=k;j0=j
- if k0<0:return Q(t,y,a,gl)
+ if k0<0:return Q(t,y,a,gl,f)
  pr=V[:k0];A=M(pr);I=V[k0:j0];d=M(I)-A
- if d<max(.12,2*D([x-A for x in pr]+[x-M(I)for x in I]+[x-M(V[j0:])for x in V[j0:]],0)):return Q(t,y,a,gl)
+ if d<max(.12,2*D([x-A for x in pr]+[x-M(I)for x in I]+[x-M(V[j0:])for x in V[j0:]],0)):return Q(t,y,a,gl,f)
  pt=bt[k0:];pv=V[k0:];W=pt[-1]-pt[0];r=range(len(pv))
  Pk=max(M([pv[q]for q in r if abs(pt[q]-pt[p])<=1])for p in r)
  if M([pv[q]for q in r if pt[q]>=pt[-1]-max(3,.25*W)])-A<.5*(Pk-A):
-  if Pk-A<.3:return Q(t,y,a,gl)
+  if Pk-A<.3:return Q(t,y,a,gl,f)
   lb='spike_recovery'
  else:
   q3=[E(pv[i])for i in r if pt[0]+W/2<=pt[i]<pt[0]+.75*W];q4=[E(pv[i])for i in r if pt[i]>=pt[0]+.75*W];lb='step_stable'
@@ -127,7 +127,7 @@ def C(t,v):
   h=b[k][0];u=[x for x in tc if x<h];o=(u[-1]+h)/2 if u else h
  ta=[t[i]for i in a];u=[x for x in ta if x<o];z=[x for x in ta if x>=o]
  if len(u)>5 and u[-1]-u[0]>=10 and len(z)>6 and z[-1]-z[0]>=14:return lb,o
- return Q(t,y,a,gl)
+ return Q(t,y,a,gl,f)
 def V(o):
  t=[float(x)for x in o['timestamps']];v=[float(x)for x in o['values']]
  try:l,s=C(t,v)
