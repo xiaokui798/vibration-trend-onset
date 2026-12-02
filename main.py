@@ -18,7 +18,7 @@ def F(t,y):
   i=x[p]
   if y[i]<y[x[p-1]]-J:
    l=M([y[x[q]]for q in range(max(0,p-3),p)]);T=y[i];q=p+1
-   while q<len(x)and q-p<3000:
+   while q<len(x)and q-p<3000 and T<l-J:
     if y[x[q]]>T+J:break
     T=max(T,y[x[q]]);q+=1
    if q<len(x)and q-p<3000 and T<min(l,M([y[x[r]]for r in range(q,min(len(x),q+3))]))-J:
