@@ -101,26 +101,30 @@ def C(t,v):
   c+=[(t[p],y[p])]
  b+=[Z(c)];m=len(b);V=[x[3]for x in b];bt=[x[2]for x in b]
  if m<6:return'no_change',None
- P=[0]
- for x in V:P+=[P[-1]+x]
- T=P[-1];be=0;k0=-1;t0=bt[0]
- for k in range(1,m):
-  if bt[k]-t0<8:continue
-  for j in range(k+2,m+1):
-   if b[j-1][1]-b[k][0]<1:continue
-   i=j-k;o=m-i;si=P[j]-P[k];mi=si/i;mo=(T-si)/o
-   if mi>mo and i*o/m*(mi-mo)**2>be:be=i*o/m*(mi-mo)**2;k0=k;j0=j
- if k0<0:return Q(t,y,a,gl,f)
- pr=V[:k0];A=M(pr);I=V[k0:j0];d=M(I)-A
- if d<max(.12,2*D([x-A for x in pr]+[x-M(I)for x in I]+[x-M(V[j0:])for x in V[j0:]],0)):return Q(t,y,a,gl,f)
+ x=[z for z in t if round(z,4)!=z];t0=bt[0]
+ if x:o=(x[0]+x[-1])/2;k0=next((k for k in range(1,m)if b[k][0]>=o),m-1);A=M(V[:k0])
+ else:
+  P=[0]
+  for x in V:P+=[P[-1]+x]
+  T=P[-1];be=0;k0=-1
+  for k in range(1,m):
+   if bt[k]-t0<8:continue
+   for j in range(k+2,m+1):
+    if b[j-1][1]-b[k][0]<1:continue
+    i=j-k;o=m-i;si=P[j]-P[k];mi=si/i;mo=(T-si)/o
+    if mi>mo and i*o/m*(mi-mo)**2>be:be=i*o/m*(mi-mo)**2;k0=k;j0=j
+  if k0<0:return Q(t,y,a,gl,f)
+  pr=V[:k0];A=M(pr);I=V[k0:j0];d=M(I)-A;x=0
+  if d<max(.12,2*D([x-A for x in pr]+[x-M(I)for x in I]+[x-M(V[j0:])for x in V[j0:]],0)):return Q(t,y,a,gl,f)
  pt=bt[k0:];pv=V[k0:];W=pt[-1]-pt[0];r=range(len(pv))
  Pk=max(M([pv[q]for q in r if abs(pt[q]-pt[p])<=1])for p in r)
  if M([pv[q]for q in r if pt[q]>=pt[-1]-max(3,.25*W)])-A<.5*(Pk-A):
-  if Pk-A<.3:return Q(t,y,a,gl,f)
+  if Pk-A<.3 and not x:return Q(t,y,a,gl,f)
   lb='spike_recovery'
  else:
   q=[M([E(pv[i])for i in r if pt[0]+W*z/3<=pt[i]<pt[0]+W*(z+1)/3+(z>1)])for z in(0,1,2)];lb='step_stable'
   if q[0]<q[1]<q[2]and(q[2]-q[1])/max(1e-12,q[2]-E(A))>.08:lb='sustained_rise'
+ if x:return lb,o
  if lb[1]=='u':o=K(b,t0,b[k0][0])
  else:
   h=A+.5*d;sm=[M(V[max(0,i-1):i+2])for i in range(m)];k=k0
