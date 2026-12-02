@@ -71,7 +71,7 @@ def K(b,t0,tm):
  X=[x[2]for x in b];Y=[E(x[3])for x in b];n=len(X);w=None;o=X[n//2]
  for k in range(1,n-2):
   T=(b[k-1][1]+b[k][0])/2
-  if T-t0<8:continue
+  if T-t0<10:continue
   if T>tm:break
   u=[max(0,x-T)for x in X];c=S([[1]*n,u,[p*p for p in u]],Y)
   if c is None or c[1]*(X[-1]-T)+c[2]*(X[-1]-T)**2<=0:continue
